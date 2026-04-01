@@ -1,0 +1,21 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "PasswordGenerator",
+            "request": "launch",
+            "mainClass": "com.example.hotel_ordering.PasswordGenerator",
+            "projectName": "hotel-ordering"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-HotelOrderingApplication<hotel-ordering>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.example.hotel_ordering.HotelOrderingApplication",
+            "projectName": "hotel-ordering",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

@@ -1,0 +1,8 @@
+*
+!backend/
+!backend/hotel-ordering/
+!backend/hotel-ordering/pom.xml
+!backend/hotel-ordering/src/
+!backend/hotel-ordering/src/**
+!dockerfile/
+!dockerfile/backend.Dockerfile
