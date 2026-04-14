@@ -18,4 +18,6 @@ Open `index.html` in a browser after starting the backend on `http://localhost:8
 
 The current backend login response returns only a JWT token, not the logged-in user id. Because of that, the UI asks for `userId` separately for cart and order actions.
 
-This is where i do changes .
+
+This is a test edit from `practice-conflict`. Setteled 
+
