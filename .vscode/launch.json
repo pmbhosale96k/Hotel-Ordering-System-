@@ -2,6 +2,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "ExcpetionalHandelings",
+            "request": "launch",
+            "mainClass": "com.example.hotel_ordering.ExcpetionalHandelings",
+            "projectName": "hotel-ordering"
+        },
+        {
+            "type": "java",
             "name": "PasswordGenerator",
             "request": "launch",
             "mainClass": "com.example.hotel_ordering.PasswordGenerator",

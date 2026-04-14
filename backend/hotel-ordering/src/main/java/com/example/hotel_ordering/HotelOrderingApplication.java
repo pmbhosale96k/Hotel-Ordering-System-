@@ -11,5 +11,4 @@ public class HotelOrderingApplication {
 		System.out.println("\n Backend is working \n");
 		
 	}
-
 }
