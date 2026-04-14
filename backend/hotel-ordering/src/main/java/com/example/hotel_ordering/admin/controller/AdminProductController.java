@@ -4,9 +4,13 @@ import com.example.hotel_ordering.admin.dto.AdminProductRequest;
 import com.example.hotel_ordering.admin.entity.Product;
 import com.example.hotel_ordering.admin.service.AdminProductService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @RestController
 @RequestMapping("/api/admin/products")
@@ -39,4 +43,18 @@ public class AdminProductController {
                                 @RequestBody AdminProductRequest request) {
         return productService.updateProduct(id, request);
     }
+
+    //check if available 
+    @GetMapping("/unavailable")
+    public ResponseEntity<?> getMethodName() {
+        return ResponseEntity.ok(
+            productService.getUnAvailableProducts()
+        );
+    }
+
+    
+
+
+
+    
 }

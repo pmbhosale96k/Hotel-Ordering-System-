@@ -1,28 +1,28 @@
-services:
-  # 1. The Database
-  db:
-    image: mysql:8.0
-    container_name: hotel-db
-    environment:
-      MYSQL_DATABASE: hotel_Order_db
-      MYSQL_ROOT_PASSWORD: 12345
-    ports:
-      - "3307:3306"
-    healthcheck:
-      test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost"]
-      timeout: 20s
-      retries: 10
+version: '3.8'
 
-  # 2. The Java Backend
+services:
   backend:
     build: .
     container_name: hotel-backend
     ports:
       - "8080:8080"
-    depends_on:
-      db:
-        condition: service_healthy
     environment:
-      - SPRING_DATASOURCE_URL=jdbc:mysql://host.docker.internal:3306/hotel_Order_db
-      - SPRING_DATASOURCE_USERNAME=root
-      - SPRING_DATASOURCE_PASSWORD=12345
+      # These variables override the defaults in your application.properties
+      - TIDB_HOST=gateway01.ap-southeast-1.prod.aws.tidbcloud.com
+      - TIDB_PORT=4000
+      - TIDB_DB=test
+      - TIDB_USER=jGu2CfwGV1qwMMN.root
+      - TIDB_PASS=CPGJz5pbOVF37jxj
+      
+      # IMPORTANT: Path to the CA cert INSIDE the container
+      - TIDB_CA_PATH=/app/certs/isrgrootx1.pem
+      
+      # JWT and other settings
+      - APP_JWT_SECRET=mysecretkeymysecretkeymysecretkey123_hotel_ordering
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+      - SPRING_JPA_SHOW_SQL=true
+
+    # volumes:
+    #   # Map your local CA certificate file into the container
+    #   # Adjust the local path (D:\...) to where your .pem file actually is
+    #   - D:\hackthonPract\certs\isrgrootx1.pem:/app/certs/isrgrootx1.pem:ro

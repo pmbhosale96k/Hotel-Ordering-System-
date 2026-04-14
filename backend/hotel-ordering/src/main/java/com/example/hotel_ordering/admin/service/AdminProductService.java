@@ -74,5 +74,9 @@ public class AdminProductService {
     public List<Product> getAllProducts(){
         return productRepository.findAll();
     }
+
+    public List<Product> getUnAvailableProducts(){
+        return productRepository.findByAvailableFalse();
+    }
     
 }
